@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Quora - Home</title>
+<style>
+ /* --- your CSS unchanged --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .navbar {background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);color: #fff;padding: 16px 0;box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);position: sticky;top: 0;z-index: 1000;}
+    .navbar-content {max-width: 1200px;margin: 0 auto;display: flex;justify-content: space-between;align-items: center;padding: 0 24px;}
+    .logo {font-size: 1.5rem;font-weight: 700;letter-spacing: -0.5px;display: flex;align-items: center;gap: 8px;}
+    .links {display: flex;gap: 32px;}
+    .links a {color: white;text-decoration: none;font-weight: 500;padding: 8px 16px;border-radius: 20px;transition: all 0.3s ease;position: relative;}
+    .links a:hover {background: rgba(255, 255, 255, 0.2);transform: translateY(-1px);}
+    .main-layout {max-width: 1200px;margin: 24px auto;display: grid;grid-template-columns: 260px 1fr;gap: 24px;padding: 0 24px;}
+    .sidebar {background: white;border-radius: 16px;padding: 24px;box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);height: fit-content;position: sticky;top: 100px;}
+    .sidebar h3 {font-size: 1.2rem;font-weight: 600;margin-bottom: 20px;color: #2c3e50;display: flex;align-items: center;gap: 8px;}
+    .sidebar h3::before {content: "🏷️";font-size: 1rem;}
+    .tags-container {display: flex;flex-direction: column;gap: 8px;}
+    .sidebar .tag {display: flex;align-items: center;background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);color: #495057;padding: 12px 16px;border-radius: 12px;font-size: 14px;font-weight: 500;cursor: pointer;transition: all 0.3s ease;border: 1px solid transparent;}
+    .sidebar .tag:hover {background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);color: white;transform: translateX(4px);box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);}
+    .container {display: flex;flex-direction: column;gap: 24px;}
+    .ask-box {background: white;border-radius: 16px;padding: 24px;box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);border: 1px solid #e9ecef;}
+    .ask-box h3 {font-size: 1.1rem;font-weight: 600;margin-bottom: 16px;color: #2c3e50;}
+    .ask-box textarea,.ask-box input {width: 100%;padding: 16px;border: 2px solid #e9ecef;border-radius: 12px;font-size: 14px;margin-bottom: 12px;resize: none;font-family: inherit;transition: all 0.3s ease;}
+    .ask-box textarea {min-height: 100px;}
+    .ask-box textarea:focus,.ask-box input:focus {border-color: #667eea;outline: none;box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);}
+    .search-section {background: white;border-radius: 16px;padding: 20px 24px;box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);}
+    .search-box {display: flex;gap: 12px;}
+    .search-box input {flex: 1;padding: 14px 20px;border: 2px solid #e9ecef;border-radius: 25px;font-size: 14px;transition: all 0.3s ease;}
+    .search-box input:focus {border-color: #764ba2;outline: none;box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);}
+    .feed {display: flex;flex-direction: column;gap: 20px;}
+    .feed h2 {font-size: 1.4rem;font-weight: 600;color: #2c3e50;margin-bottom: 8px;}
+    .question-card {background: white;border-radius: 16px;padding: 24px;box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);border: 1px solid #f1f3f4;transition: all 0.3s ease;position: relative;overflow: hidden;animation: fadeInUp 0.6s ease forwards;}
+    .question-card::before {content: '';position: absolute;top: 0;left: 0;right: 0;height: 3px;background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);}
+    .question-card:hover {transform: translateY(-2px);box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);}
+    .question {font-size: 1.1rem;font-weight: 600;margin-bottom: 16px;color: #2c3e50;line-height: 1.5;}
+    .tags {display: flex;flex-wrap: wrap;gap: 8px;margin: 16px 0;}
+    .tag {background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);color: white;padding: 6px 14px;border-radius: 20px;font-size: 12px;font-weight: 500;text-transform: uppercase;letter-spacing: 0.5px;}
+    .answers {margin-top: 16px;padding: 16px;background: #f8f9fa;border-radius: 12px;border-left: 4px solid #764ba2;}
+    .answers p {margin-bottom: 12px;padding: 8px 0;border-bottom: 1px solid #e9ecef;}
+    .answers p:last-child {border-bottom: none;margin-bottom: 0;}
+    .answers strong {color: #667eea;font-weight: 600;}
+    .answer-box {margin-top: 16px;padding: 16px;background: #f8f9fa;border-radius: 12px;border: 1px solid #e9ecef;}
+    .answer-box textarea {width: 100%;height: 80px;padding: 12px;border: 2px solid #e9ecef;border-radius: 8px;margin-bottom: 12px;resize: none;font-family: inherit;}
+    .answer-box textarea:focus {border-color: #667eea;outline: none;}
+    .btn {padding: 12px 24px;border: none;border-radius: 25px;cursor: pointer;font-weight: 600;font-size: 14px;transition: all 0.3s ease;text-transform: uppercase;letter-spacing: 0.5px;position: relative;overflow: hidden;}
+    .btn-primary {background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);color: white;box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);}
+    .btn-primary:hover {transform: translateY(-2px);box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);}
+    .btn-secondary {background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);color: #495057;border: 2px solid #e9ecef;}
+    .btn-secondary:hover {background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);transform: translateY(-1px);}
+    .btn-answer {background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);color: white;box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);}
+    .btn-answer:hover {transform: translateY(-2px);box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);}
+    .hidden {display: none;}
+
+    /* Vote System Styles for Answers */
+    .answer-vote-section {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+      margin-top: 10px;
+      padding: 8px 0;
+    }
+    .vote-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vote-btn {
+      background: none;
+      border: 2px solid #dee2e6;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      color: #6c757d;
+    }
+    .vote-btn:hover:not(:disabled) {
+      transform: scale(1.1);
+    }
+    .vote-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .upvote-btn.active {
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      border-color: #28a745;
+      color: white;
+    }
+    .downvote-btn.active {
+      background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+      border-color: #dc3545;
+      color: white;
+    }
+    .vote-count {
+      font-size: 14px;
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+    }
+    .up-count {
+      color: #28a745;
+    }
+    .down-count {
+      color: #dc3545;
+    }
+
+    @media (max-width: 768px) {
+      .main-layout {grid-template-columns: 1fr;gap: 16px;padding: 0 16px;}
+      .sidebar {position: static;}
+      .navbar-content {padding: 0 16px;}
+      .links {gap: 16px;}
+    }
+    @keyframes fadeInUp {from {opacity: 0;transform: translateY(30px);}to {opacity: 1;transform: translateY(0);}}
+</style>
+</head>
+<body>
+<header class="navbar">
+  <div class="navbar-content">
+    <div class="logo">🎓 Campus Quora</div>
+    <nav class="links">
+      <a href="#">Home</a>
+      <a href="#">Profile</a>
+      <a href="mini_welcome.html">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<div class="main-layout">
+  <aside class="sidebar">
+    <h3>Popular Tags</h3>
+    <div class="tags-container">
+      <span class="tag" onclick="filterByTag('AI')">🤖 AI</span>
+      <span class="tag" onclick="filterByTag('CSE')">💻 CSE</span>
+      <span class="tag" onclick="filterByTag('Placements')">🎯 Placements</span>
+    </div>
+  </aside>
+
+  <main class="container">
+    <section class="ask-box">
+      <h3>💡 Ask a Question</h3>
+      <textarea id="askInput" placeholder="What would you like to know?"></textarea>
+      <input type="text" id="tagInput" placeholder="Add relevant tags (e.g., AI, CSE)">
+      <button class="btn btn-primary" onclick="postQuestion()">Post Question</button>
+    </section>
+
+    <section class="search-section">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 Search questions, topics, or tags...">
+        <button class="btn btn-secondary" onclick="searchQuery()">Search</button>
+      </div>
+    </section>
+
+    <section class="feed" id="feed">
+      <h2>📋 Recent Questions</h2>
+    </section>
+  </main>
+</div>
+
+<script>
+let loggedInUserId = "RTPCS12345"; // example
+
+function loadFeed(){
+  fetch('load_feed.php')
+    .then(res=>res.json())
+    .then(questions=>{
+      const feed = document.getElementById("feed");
+      feed.innerHTML = '<h2>📋 Recent Questions</h2>';
+      questions.forEach(q=>{
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.dataset.questionId = q.qid;
+
+        let tagsHTML = q.tags ? q.tags.split(',').map(t=>`<span class="tag">${t}</span>`).join('') : '';
+        let answersHTML = '';
+        q.answers.forEach(a=>{
+          answersHTML += `<p data-answer-id="a_${a.aid}">
+            <strong>${a.user_id}:</strong> ${a.answer_text}
+          </p>`;
+        });
+
+        card.innerHTML = `
+          <p class="question">${q.question_text}</p>
+          <div class="tags">${tagsHTML}</div>
+          <button class="btn btn-answer" onclick="showAnswerBox(this)">Answer Question</button>
+          <div class="answer-box hidden">
+            <textarea placeholder="Share your knowledge..."></textarea>
+            <button class="btn btn-primary" onclick="submitAnswer(this)">Submit Answer</button>
+          </div>
+          <div class="answers">${answersHTML}</div>
+        `;
+
+        feed.appendChild(card);
+      });
+    });
+}
+
+function postQuestion(){
+  const text = document.getElementById("askInput").value.trim();
+  const tags = document.getElementById("tagInput").value.trim();
+  if(!text) return alert("Please write a question.");
+  fetch('post_question.php',{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:`question=${encodeURIComponent(text)}&tags=${encodeURIComponent(tags)}`
+  }).then(res=>res.json()).then(data=>{
+    if(data.status==='success'){
+      document.getElementById("askInput").value='';
+      document.getElementById("tagInput").value='';
+      loadFeed();
+    } else alert(data.message);
+  });
+}
+
+function submitAnswer(button){
+  const text = button.previousElementSibling.value.trim();
+  const qid = button.closest('.question-card').dataset.questionId;
+  if(!text) return alert("Please write an answer.");
+  fetch('post_answer.php',{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:`qid=${qid}&answer=${encodeURIComponent(text)}`
+  }).then(res=>res.json()).then(data=>{
+    if(data.status==='success'){
+      button.previousElementSibling.value='';
+      loadFeed();
+    } else alert(data.message);
+  });
+}
+
+function showAnswerBox(btn){
+  const box = btn.nextElementSibling;
+  box.classList.toggle("hidden");
+  if(!box.classList.contains("hidden")){
+    box.querySelector("textarea").focus();
+  }
+}
+
+function filterByTag(tag){
+  document.querySelectorAll(".question-card").forEach(card=>{
+    const tags = [...card.querySelectorAll('.tag')].map(t=>t.innerText.toLowerCase());
+    card.style.display = tags.includes(tag.toLowerCase()) ? 'block' : 'none';
+  });
+}
+
+function searchQuery(){
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+  document.querySelectorAll(".question-card").forEach(card=>{
+    const qText = card.querySelector('.question').innerText.toLowerCase();
+    const tags = [...card.querySelectorAll('.tag')].map(t=>t.innerText.toLowerCase());
+    card.style.display = (qText.includes(query) || tags.some(t=>t.includes(query))) ? 'block' : 'none';
+  });
+}
+
+// Initial feed load
+loadFeed();
+</script>
+</body>
+</html>
+

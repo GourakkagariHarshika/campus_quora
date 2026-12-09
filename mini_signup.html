@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Quora - Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .signup-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 400px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        input.error {
+            border-color: #e74c3c;
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+        }
+
+        input.success {
+            border-color: #27ae60;
+            box-shadow: 0 0 10px rgba(39, 174, 96, 0.3);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .signup-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .signup-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .password-strength {
+            margin-top: 5px;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+        }
+
+        .strength-weak { background: #e74c3c; width: 25%; }
+        .strength-fair { background: #f39c12; width: 50%; }
+        .strength-good { background: #27ae60; width: 75%; }
+        .strength-strong { background: #2ecc71; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h2>Sign Up</h2>
+        <form  action="mini_signup.php" method="POST">
+            <div class="form-group">
+                <label for="userid">User ID</label>
+                <input type="text" id="userid" name="userid" required>
+                <div class="error-message" id="userid-error"></div>
+                <div class="success-message" id="userid-success"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+                <div class="error-message" id="email-error"></div>
+                <div class="success-message" id="email-success"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <div class="password-strength">
+                    <div class="strength-bar" id="strengthBar"></div>
+                </div>
+                <div class="error-message" id="password-error"></div>
+                <div class="success-message" id="password-success"></div>
+            </div>
+
+            <button type="submit" class="signup-btn" id="submitBtn">Sign Up</button>
+        </form>
+
+        <div class="login-link">
+            <p>Already have an account? <a href="mini_login.html">Login here</a></p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('signupForm');
+        const userid = document.getElementById('userid');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const strengthBar = document.getElementById('strengthBar');
+
+        // ✅ Updated User ID validation
+        function validateUserID(userid) {
+            // Student: B + 6 digits  OR  Faculty: RTPCS + 5 digits
+            const pattern = /^(B\d{6}|RTPCS\d{5})$/;
+            return pattern.test(userid);
+        }
+
+        function getUserType(userid) {
+            if (/^B\d{6}$/.test(userid)) return "Student ID detected";
+            if (/^RTPCS\d{5}$/.test(userid)) return "Faculty ID detected";
+            return null;
+        }
+
+        function validateEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        function validatePassword(pass) {
+            const minLength = pass.length >= 8;
+            const hasNumber = /\d/.test(pass);
+            const hasSpecial = /[!@#$%^&*(),.?":{}|<>]/.test(pass);
+            return minLength && hasNumber && hasSpecial;
+        }
+
+        function getPasswordStrength(pass) {
+            let strength = 0;
+            if (pass.length >= 8) strength++;
+            if (/[a-z]/.test(pass)) strength++;
+            if (/[A-Z]/.test(pass)) strength++;
+            if (/\d/.test(pass)) strength++;
+            if (/[!@#$%^&*(),.?":{}|<>]/.test(pass)) strength++;
+            return strength;
+        }
+
+        function showError(element, message) {
+            const input = document.getElementById(element);
+            const errorDiv = document.getElementById(element + '-error');
+            const successDiv = document.getElementById(element + '-success');
+            
+            input.classList.add('error');
+            input.classList.remove('success');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            successDiv.style.display = 'none';
+        }
+
+        function showSuccess(element, message) {
+            const input = document.getElementById(element);
+            const errorDiv = document.getElementById(element + '-error');
+            const successDiv = document.getElementById(element + '-success');
+            
+            input.classList.add('success');
+            input.classList.remove('error');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            errorDiv.style.display = 'none';
+        }
+
+        // ✅ Real-time UserID validation
+        userid.addEventListener('input', function() {
+            const value = this.value;
+            if (value === '') {
+                this.classList.remove('error', 'success');
+                document.getElementById('userid-error').style.display = 'none';
+                document.getElementById('userid-success').style.display = 'none';
+            } else if (validateUserID(value)) {
+                const userType = getUserType(value);
+                showSuccess('userid', `${userType} - Valid`);
+            } else {
+                showError('userid', 'User ID must be:\n- Student: B + 6 digits (e.g., B123456)\n- Faculty: RTPCS + 5 digits (e.g., RTPCS12345)');
+            }
+        });
+
+        // ✅ Real-time Email validation
+        email.addEventListener('input', function() {
+            const value = this.value;
+            if (value === '') {
+                this.classList.remove('error', 'success');
+                document.getElementById('email-error').style.display = 'none';
+                document.getElementById('email-success').style.display = 'none';
+            } else if (validateEmail(value)) {
+                showSuccess('email', 'Valid email address');
+            } else {
+                showError('email', 'Please enter a valid email address');
+            }
+        });
+
+        // ✅ Real-time Password validation
+        password.addEventListener('input', function() {
+            const value = this.value;
+            const strength = getPasswordStrength(value);
+            
+            // Update strength bar
+            strengthBar.className = 'strength-bar';
+            if (strength === 1) strengthBar.classList.add('strength-weak');
+            else if (strength === 2) strengthBar.classList.add('strength-fair');
+            else if (strength === 3 || strength === 4) strengthBar.classList.add('strength-good');
+            else if (strength === 5) strengthBar.classList.add('strength-strong');
+            
+            if (value === '') {
+                this.classList.remove('error', 'success');
+                document.getElementById('password-error').style.display = 'none';
+                document.getElementById('password-success').style.display = 'none';
+                strengthBar.className = 'strength-bar';
+            } else if (validatePassword(value)) {
+                showSuccess('password', 'Strong password');
+            } else {
+                showError('password', 'Password must be at least 8 characters with numbers and special characters');
+            }
+        });
+
+        // ✅ Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const isUserIDValid = validateUserID(userid.value);
+            const isEmailValid = validateEmail(email.value);
+            const isPasswordValid = validatePassword(password.value);
+            
+            if (isUserIDValid && isEmailValid && isPasswordValid) {
+               // alert('Sign up successful! Welcome to Campus Quora!');
+               // window.location.href = 'home.html'; // ✅ Redirect to home.html
+            } else {
+                if (!isUserIDValid) showError('userid', 'User ID must be:\n- Student: B + 6 digits (e.g., B123456)\n- Faculty: RTPCS + 5 digits (e.g., RTPCS12345)');
+                if (!isEmailValid) showError('email', 'Please enter a valid email address');
+                if (!isPasswordValid) showError('password', 'Password must be at least 8 characters with numbers and special characters');
+            }
+        });
+    </script>
+</body>
+</html>

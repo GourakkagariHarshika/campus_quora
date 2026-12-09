@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Quora - Login</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 400px;
+            animation: slideIn 0.8s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        h2 { text-align: center; color: #2c3e50; margin-bottom: 30px; font-size: 2rem; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #555; font-weight: 600; }
+        input {
+            width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0;
+            border-radius: 10px; font-size: 16px;
+            transition: all 0.3s ease; background: rgba(255, 255, 255, 0.9);
+        }
+        input:focus {
+            outline: none; border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+        input.error {
+            border-color: #e74c3c;
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+        }
+        .error-message {
+            color: #e74c3c; font-size: 14px; margin-top: 5px; display: none;
+        }
+        .login-btn {
+            width: 100%; background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white; padding: 15px; border: none; border-radius: 10px;
+            font-size: 16px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; margin-top: 20px;
+        }
+        .login-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3); }
+        .forgot-password { text-align: center; margin-top: 15px; }
+        .forgot-password a { color: #667eea; text-decoration: none; font-size: 14px; transition: all 0.3s ease; }
+        .forgot-password a:hover { text-decoration: underline; color: #764ba2; }
+        .signup-link { text-align: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #e0e0e0; }
+        .signup-link a { color: #667eea; text-decoration: none; font-weight: 600; }
+        .signup-link a:hover { text-decoration: underline; }
+        .toggle-password {
+            position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
+            cursor: pointer; color: #666; user-select: none;
+        }
+        .password-container { position: relative; }
+        .remember-me { display: flex; align-items: center; margin-top: 15px; }
+        .remember-me input[type="checkbox"] { width: auto; margin-right: 8px; }
+        .remember-me label { margin-bottom: 0; font-weight: normal; cursor: pointer; }
+
+        /* Modal styles */
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: white; padding: 30px; border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); width: 90%; max-width: 400px;
+        }
+        .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close:hover { color: #000; }
+        .modal h3 { color: #2c3e50; margin-bottom: 20px; }
+        .modal-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2); color: white;
+            padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer;
+            font-weight: 600; margin-top: 15px; width: 100%;
+        }
+        .modal-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Login</h2>
+        <form action="mini_login.php" method="POST">
+            <div class="form-group">
+                <label for="userid">User ID</label>
+                <input type="text" id="userid" name="userid" required>
+                <div class="error-message" id="userid-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" required>
+                    <span class="toggle-password" onclick="togglePassword()">👁️</span>
+                </div>
+                <div class="error-message" id="password-error"></div>
+            </div>
+            <div class="remember-me">
+                <input type="checkbox" id="remember" name="remember">
+                <label for="remember">Remember me</label>
+            </div>
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+        <div class="forgot-password">
+            <a href="#" onclick="openForgotModal()">Forgot Password?</a>
+        </div>
+        <div class="signup-link">
+            <p>Don't have an account? <a href="mini_signup.html">Sign up here</a></p>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+   <!-- Forgot Password Modal -->
+<form action="forgot.php" method="POST">
+    <div id="forgotModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeForgotModal()">&times;</span>
+            <h3>Reset Password</h3>
+            <p>Enter your User ID and set a new password:</p>
+
+            <div class="form-group">
+                <label for="resetUserid">User ID</label>
+                <input type="text" id="resetUserid" name="resetUserid" required>
+                <div class="error-message" id="reset-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" name="newPassword" required>
+                <div class="error-message" id="newpass-error"></div>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                <div class="error-message" id="confirmpass-error"></div>
+            </div>
+
+            <button type="submit" class="modal-btn">Change Password</button>
+        </div>
+    </div>
+</form>
+
+    <script>
+        const form = document.getElementById('loginForm');
+        const userid = document.getElementById('userid');
+        const password = document.getElementById('password');
+
+        // ✅ Updated validation
+        function validateUserID(userid) {
+            const studentPattern = /^B\d{6}$/;           // B + 6 digits
+            const facultyPattern = /^RTPCS\d{5}$/;      // RTPCS + 5 digits
+            return studentPattern.test(userid) || facultyPattern.test(userid);
+        }
+
+        function showError(element, message) {
+            const input = document.getElementById(element);
+            const errorDiv = document.getElementById(element + '-error');
+            input.classList.add('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function hideError(element) {
+            const input = document.getElementById(element);
+            const errorDiv = document.getElementById(element + '-error');
+            input.classList.remove('error');
+            errorDiv.style.display = 'none';
+        }
+
+        userid.addEventListener('input', function() {
+            if (this.value !== '' && !validateUserID(this.value)) {
+                showError('userid', 'Invalid User ID format');
+            } else {
+                hideError('userid');
+            }
+        });
+
+        password.addEventListener('input', function() {
+            if (this.value !== '' && this.value.length < 8) {
+                showError('password', 'Password is too short');
+            } else {
+                hideError('password');
+            }
+        });
+
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const toggleBtn = document.querySelector('.toggle-password');
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleBtn.textContent = '🙈';
+            } else {
+                passwordField.type = 'password';
+                toggleBtn.textContent = '👁️';
+            }
+        }
+
+        // ✅ Redirect to home.html after successful login
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const useridValue = userid.value;
+            const passwordValue = password.value;
+
+            if (!useridValue) {
+                showError('userid', 'User ID is required');
+                return;
+            }
+            if (!passwordValue) {
+                showError('password', 'Password is required');
+                return;
+            }
+            if (!validateUserID(useridValue)) {
+                showError('userid', 'Invalid User ID format');
+                return;
+            }
+            if (passwordValue.length < 8) {
+                showError('password', 'Password must be at least 8 characters');
+                return;
+            }
+
+           // alert('Login successful! Welcome to Campus Quora!');
+           // window.location.href = 'home.html'; // ✅ Redirect
+        });
+
+        // Forgot password modal
+        function openForgotModal() {
+            document.getElementById('forgotModal').style.display = 'block';
+        }
+
+        function closeForgotModal() {
+            document.getElementById('forgotModal').style.display = 'none';
+            document.getElementById('resetUserid').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            clearResetErrors();
+        }
+
+        function resetPassword() {
+            const userid = document.getElementById('resetUserid').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            clearResetErrors();
+
+            if (!userid) {
+                document.getElementById('reset-error').textContent = "User ID is required";
+                document.getElementById('reset-error').style.display = "block";
+                return;
+            }
+            if (!validateUserID(userid)) {
+                document.getElementById('reset-error').textContent = "Invalid User ID format";
+                document.getElementById('reset-error').style.display = "block";
+                return;
+            }
+            if (newPass.length < 8) {
+                document.getElementById('newpass-error').textContent = "Password must be at least 8 characters";
+                document.getElementById('newpass-error').style.display = "block";
+                return;
+            }
+            if (newPass !== confirmPass) {
+                document.getElementById('confirmpass-error').textContent = "Passwords do not match";
+                document.getElementById('confirmpass-error').style.display = "block";
+                return;
+            }
+
+            //alert("✅ Password changed successfully! You can now login with your new password.");
+            closeForgotModal();
+        }
+
+        function clearResetErrors() {
+            document.getElementById('reset-error').style.display = "none";
+            document.getElementById('newpass-error').style.display = "none";
+            document.getElementById('confirmpass-error').style.display = "none";
+        }
+    </script>
+</body>
+</html>
